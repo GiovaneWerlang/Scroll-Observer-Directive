@@ -1,12 +1,19 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ScrollObserver } from './scrollobserver.directive';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ScrollObserver],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'scroll-directive';
+  title: string = "Scroll Observer Directive.";
+  currentScrollPosition = 0;
+  scrolledToEnd = false;
+
+  updateScrollPos(e: any) {
+    this.currentScrollPosition = e.pos;
+    this.scrolledToEnd = e.scrolledToEnd;
+  }
 }
